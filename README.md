@@ -12,7 +12,7 @@ ust (602 ảnh)
 - 
 ed_spider_mite (167 ảnh — lớp thiểu số, tỷ lệ mất cân bằng 4,7:1)
 
-## 2. Phương pháp (Transfer Learning Option 1)
+## 2. Phương pháp
 1. **Chia tập theo mã cây (plant_id):** GroupShuffleSplit tỷ lệ 70% Train / 15% Val / 15% Test (1.092 / 232 / 236 ảnh, **0 cây trùng lặp**).
 2. **Trích xuất đặc trưng đóng băng:** Dùng MobileNetV3-Large (IMAGENET1K_V2, đóng băng trọng số) biến mỗi ảnh thành vector 960 chiều — phù hợp với tập Train nhỏ để tránh overfitting.
 3. **Chuẩn hóa & Phân loại:** Normalizer(norm='l2') + SVC(C=1.0, kernel='rbf', class_weight='balanced') (chọn C = 1.0 trên tập Validation).

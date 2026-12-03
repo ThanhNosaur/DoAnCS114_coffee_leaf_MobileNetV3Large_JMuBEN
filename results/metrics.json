@@ -6,7 +6,7 @@
     "test": 236,
     "plant_overlap": 0
   },
-  "model": "Frozen MobileNetV3-Large (960-dim) + L2 Norm + SVM (RBF, C=1.0, balanced)",
+  "model": "Frozen MobileNetV3-Large (960-dim) + L2 Normalization + SVM (RBF, C=1.0, balanced)",
   "best_C": 1.0,
   "val_acc": 0.819,
   "val_macro_f1": 0.7256,
