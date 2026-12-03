@@ -5,7 +5,7 @@ coffee___healthy\C10P1E2.jpg,healthy,C10P1,0,test,healthy,True
 coffee___healthy\C10P1H2.jpg,healthy,C10P1,0,test,healthy,True
 coffee___healthy\C10P24E1.jpg,healthy,C10P24,0,test,healthy,True
 coffee___healthy\C10P24H1.jpg,healthy,C10P24,0,test,healthy,True
-coffee___healthy\C10P26E1.jpg,healthy,C10P26,0,test,rust,False
+coffee___healthy\C10P26E1.jpg,healthy,C10P26,0,test,healthy,True
 coffee___healthy\C10P26H1.jpg,healthy,C10P26,0,test,healthy,True
 coffee___healthy\C10P28E1.jpg,healthy,C10P28,0,test,healthy,True
 coffee___healthy\C10P28H1.jpg,healthy,C10P28,0,test,healthy,True
@@ -90,7 +90,7 @@ coffee___healthy\C5P2H1.jpg,healthy,C5P2,0,test,healthy,True
 coffee___healthy\C5P31E1.jpg,healthy,C5P31,0,test,healthy,True
 coffee___healthy\C5P31H1.jpg,healthy,C5P31,0,test,healthy,True
 coffee___healthy\C6P12E1.jpg,healthy,C6P12,0,test,healthy,True
-coffee___healthy\C6P12H1.jpg,healthy,C6P12,0,test,rust,False
+coffee___healthy\C6P12H1.jpg,healthy,C6P12,0,test,healthy,True
 coffee___healthy\C6P24E1.jpg,healthy,C6P24,0,test,healthy,True
 coffee___healthy\C6P24H1.jpg,healthy,C6P24,0,test,healthy,True
 coffee___healthy\C6P31E2.jpg,healthy,C6P31,0,test,healthy,True
@@ -120,7 +120,7 @@ coffee___healthy\C9P36H2.jpg,healthy,C9P36,0,test,healthy,True
 coffee___healthy\C9P3H2.jpg,healthy,C9P3,0,test,healthy,True
 coffee___red_spider_mite\C10P1E1.jpg,red_spider_mite,C10P1,1,test,red_spider_mite,True
 coffee___red_spider_mite\C10P24E2.jpg,red_spider_mite,C10P24,1,test,red_spider_mite,True
-coffee___red_spider_mite\C10P26E2.jpg,red_spider_mite,C10P26,1,test,red_spider_mite,True
+coffee___red_spider_mite\C10P26E2.jpg,red_spider_mite,C10P26,1,test,rust,False
 coffee___red_spider_mite\C10P28E2.jpg,red_spider_mite,C10P28,1,test,red_spider_mite,True
 coffee___red_spider_mite\C10P28H2.jpg,red_spider_mite,C10P28,1,test,rust,False
 coffee___red_spider_mite\C10P30E2.jpg,red_spider_mite,C10P30,1,test,rust,False
@@ -157,12 +157,12 @@ coffee___rust\C10P4H1.jpg,rust,C10P4,2,test,rust,True
 coffee___rust\C11P13E2.jpg,rust,C11P13,2,test,rust,True
 coffee___rust\C11P13H2.jpg,rust,C11P13,2,test,rust,True
 coffee___rust\C11P18E2.jpg,rust,C11P18,2,test,rust,True
-coffee___rust\C11P18H2.jpg,rust,C11P18,2,test,red_spider_mite,False
+coffee___rust\C11P18H2.jpg,rust,C11P18,2,test,rust,True
 coffee___rust\C11P21E2.jpg,rust,C11P21,2,test,red_spider_mite,False
 coffee___rust\C11P21H2.jpg,rust,C11P21,2,test,rust,True
 coffee___rust\C11P32H2.jpg,rust,C11P32,2,test,healthy,False
 coffee___rust\C11P38E2.jpg,rust,C11P38,2,test,red_spider_mite,False
-coffee___rust\C11P38H2.jpg,rust,C11P38,2,test,red_spider_mite,False
+coffee___rust\C11P38H2.jpg,rust,C11P38,2,test,rust,True
 coffee___rust\C12P16E2.jpg,rust,C12P16,2,test,rust,True
 coffee___rust\C12P16H2.jpg,rust,C12P16,2,test,rust,True
 coffee___rust\C12P18E2.jpg,rust,C12P18,2,test,red_spider_mite,False
@@ -174,7 +174,7 @@ coffee___rust\C12P21E2.jpg,rust,C12P21,2,test,rust,True
 coffee___rust\C12P21H2.jpg,rust,C12P21,2,test,rust,True
 coffee___rust\C12P29E2.jpg,rust,C12P29,2,test,red_spider_mite,False
 coffee___rust\C12P29H2.jpg,rust,C12P29,2,test,red_spider_mite,False
-coffee___rust\C12P36E2.jpg,rust,C12P36,2,test,red_spider_mite,False
+coffee___rust\C12P36E2.jpg,rust,C12P36,2,test,rust,True
 coffee___rust\C12P36H2.jpg,rust,C12P36,2,test,rust,True
 coffee___rust\C12P40E2.jpg,rust,C12P40,2,test,rust,True
 coffee___rust\C12P40H2.jpg,rust,C12P40,2,test,rust,True

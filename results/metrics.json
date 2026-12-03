@@ -6,48 +6,48 @@
     "test": 236,
     "plant_overlap": 0
   },
-  "model": "Frozen MobileNetV3-Large (960-dim) + L2 Normalization + SVM (RBF, C=1.0, balanced)",
+  "model": "Frozen MobileNetV3-Large (960-dim) + SVM (RBF, C=1.0, balanced)",
   "best_C": 1.0,
-  "val_acc": 0.819,
-  "val_macro_f1": 0.7256,
-  "test_acc": 0.7585,
-  "test_macro_f1": 0.6789,
-  "test_weighted_f1": 0.7661,
+  "val_acc": 0.8319,
+  "val_macro_f1": 0.7436,
+  "test_acc": 0.7754,
+  "test_macro_f1": 0.6898,
+  "test_weighted_f1": 0.7806,
   "per_class": {
     "healthy": {
-      "precision": 0.8889,
-      "recall": 0.8739,
-      "f1-score": 0.8814,
+      "precision": 0.8908,
+      "recall": 0.8908,
+      "f1-score": 0.8908,
       "support": 119.0
     },
     "red_spider_mite": {
-      "precision": 0.375,
-      "recall": 0.5357,
-      "f1-score": 0.4412,
+      "precision": 0.3889,
+      "recall": 0.5,
+      "f1-score": 0.4375,
       "support": 28.0
     },
     "rust": {
-      "precision": 0.7595,
-      "recall": 0.6742,
-      "f1-score": 0.7143,
+      "precision": 0.7778,
+      "recall": 0.7079,
+      "f1-score": 0.7412,
       "support": 89.0
     }
   },
   "confusion_matrix": [
     [
-      104,
+      106,
       7,
-      8
+      6
     ],
     [
       2,
-      15,
-      11
+      14,
+      12
     ],
     [
       11,
-      18,
-      60
+      15,
+      63
     ]
   ]
 }
