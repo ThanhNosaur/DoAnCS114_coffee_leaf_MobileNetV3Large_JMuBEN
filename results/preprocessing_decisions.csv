@@ -1,6 +1,0 @@
-Phát hiện,Rủi ro,Quyết định,Kiểm chứng
-60 ảnh đồng nhiễm 2 bệnh,Nhãn mờ trong bài toán đơn nhãn,"Loại khỏi tập đơn nhãn 4 lớp, ghi nhận trong audit",data_audit.json
-Bản sao xoay/lật 4x trong BRACOL,Random split gây rò rỉ dữ liệu,Lọc Dihedral pHash (<=4) + StratifiedGroupKFold 5 fold,duplicate_evidence.png
-2 nhóm pHash đa nhãn,Xung đột nhãn giữa ảnh rất giống nhau,Cách ly khỏi tập huấn luyện/đánh giá,group_audit.csv
-Mất cân bằng nhẹ (1.49:1),Ưu tiên độ chính xác đồng đều 4 lớp,Weighted CE + label_smoothing=0.05 + Macro-F1,class_weights.csv
-Biến thiên hướng lá khi chụp,Sai số do góc xoay,8-View Dihedral TTA đối chứng với Single-View,cv_fold_results.csv
