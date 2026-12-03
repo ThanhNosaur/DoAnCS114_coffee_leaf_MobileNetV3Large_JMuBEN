@@ -1,33 +1,14 @@
 {
   "dataset": "RoCoLe (Outdoor Field Robusta Coffee Leaf)",
-  "model": "SVM (RBF kernel, class_weight=balanced)",
-  "features": "Center 70% ROI + 42-dim HSV Color Histogram & Stats",
+  "feature_extractor": "Frozen MobileNetV3-Large (ImageNet1K V2, 960-dim)",
+  "classifier": "L2 Normalizer + LogisticRegression(C=2.0, class_weight=balanced)",
   "total_images": 1560,
   "unique_plants": 390,
-  "split_counts": {
-    "train": {
-      "healthy": 549,
-      "red_spider_mite": 113,
-      "rust": 430
-    },
-    "val": {
-      "healthy": 123,
-      "red_spider_mite": 26,
-      "rust": 83
-    },
-    "test": {
-      "healthy": 119,
-      "red_spider_mite": 28,
-      "rust": 89
-    }
-  },
-  "best_C": 5.0,
-  "best_val_macro_f1": 0.5393782760811853,
+  "best_C": 2.0,
+  "best_val_macro_f1": 0.7331341241954776,
   "test_count": 236,
-  "test_accuracy": 0.6228813559322034,
-  "test_macro_f1": 0.5285967443862181,
-  "test_weighted_f1": 0.6247888274873109,
-  "feature_extraction_seconds": 10.5,
-  "svm_inference_ms_per_image": 0.079,
-  "total_runtime_seconds": 21.15
+  "test_accuracy": 0.7796610169491526,
+  "test_macro_f1": 0.6918303416040974,
+  "test_weighted_f1": 0.7856634239293953,
+  "logreg_inference_ms_per_image": 0.007
 }

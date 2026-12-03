@@ -1,31 +1,55 @@
-# Phân loại Bệnh Lá Cà Phê Ngoài Thực Địa bằng HSV Color Features và SVM (RoCoLe)
+# Phân loại bệnh lá cà phê ngoài trời (RoCoLe) — Frozen MobileNetV3-Large + Logistic Regression
 
-Đồ án môn Máy học (CS114.R11 — UIT, GVHD: Huỳnh Tấn Bối, SV: Đặng Tuấn Thanh — 24521617).
+**Đồ án môn học:** Machine Learning (CS114.R11 — UIT, ĐHQG-HCM)  
+**Sinh viên thực hiện:** Đặng Tuấn Thanh (24521617)  
+**Giảng viên hướng dẫn:** Huỳnh Tấn Bối  
 
-## 1. Tổng quan phương pháp
-- **Bộ dữ liệu:** RoCoLe (*Robusta Coffee Leaf Images Dataset*), **1,560 ảnh** chụp điện thoại trực tiếp ngoài vườn trên **390 cây cà phê**, gồm 3 lớp: healthy (791), 
-ust (602), 
-ed_spider_mite (167).
-- **Chia tập:** GroupShuffleSplit theo mã cây vật lý C<x>P<y> (Train 70% = 1,092 / Val 15% = 232 / Test 15% = 236), đảm bảo 0 trùng mã cây giữa các tập.
-- **Trích xuất đặc trưng (42 chiều):** Resize 224×224 → cắt **70% vùng trung tâm (Center ROI)** để giảm nhiễu nền → chuyển sang hệ màu **HSV** → **Color Histogram** (16 bin H + 10 bin S + 10 bin V = 36) + **Mean/Std** của 3 kênh (6).
-- **Mô hình:** Pipeline([('scaler', StandardScaler()), ('svm', SVC(kernel='rbf', class_weight='balanced'))]), tinh chỉnh siêu tham số C trên tập Validation (Best C = 5.0, Val Macro-F1 = 53.94%).
-- **Thời gian chạy:** ~21 giây trên CPU (không cần GPU).
+## 1. Tổng quan bài toán
+Xây dựng pipeline phân loại 3 trạng thái lá cà phê Robusta chụp trực tiếp ngoài trời bằng điện thoại (**RoCoLe**, 1.560 ảnh, 390 cây):
+- healthy (791 ảnh)
+- 
+ust (602 ảnh)
+- 
+ed_spider_mite (167 ảnh — lớp thiểu số, tỷ lệ mất cân bằng 4,7:1)
 
-## 2. Kết quả trên tập Test độc lập ( = 236$)
-| Lớp | Precision | Recall | F1-score | Support |
-| --- | --- | --- | --- | --- |
-| healthy | 76.15% | 69.75% | **72.81%** | 119 |
+## 2. Phương pháp
+1. **Chia tập theo từng cây (plant_id):** Dùng GroupShuffleSplit theo mã cây C<x>P<y> (70% Train / 15% Val / 15% Test, 0 cây trùng lặp giữa các tập).
+2. **Trích xuất đặc trưng đóng băng (Frozen Feature Extraction):** Dùng MobileNetV3-Large (IMAGENET1K_V2, đóng băng trọng số, không cần huấn luyện mạng CNN) để biến mỗi ảnh thành vector 960 chiều.
+3. **Chuẩn hóa & Phân loại tuyến tính:** Normalizer(norm='l2') + LogisticRegression(C=2.0, class_weight='balanced') — chỉ tinh chỉnh đúng 1 siêu tham số C trên tập Validation.
+
+![Pipeline](results/pipeline_logreg.png)
+
+## 3. Kết quả trên tập Test (n = 236 ảnh, cây hoàn toàn mới)
+
+| Mô hình (cùng tập chia theo cây) | Test Accuracy | Test Macro-F1 | Weighted-F1 |
+| :--- | :---: | :---: | :---: |
+| Baseline: 42-dim HSV + SVM (RBF) | 62.29% | 52.86% | — |
+| **Frozen MobileNetV3-Large + L2 Norm + Logistic Regression (C=2.0)** | **77.97%** | **69.18%** | **78.57%** |
+
+### Kết quả chi tiết theo từng lớp
+| Lớp | Precision | Recall | F1-Score | Support |
+| :--- | :---: | :---: | :---: | :---: |
+| healthy | 89.92% | 89.92% | **89.92%** | 119 |
 | 
-ust | 57.00% | 64.04% | **60.32%** | 89 |
+ust | 78.75% | 70.79% | **74.56%** | 89 |
 | 
-ed_spider_mite | 25.93% | 25.00% | 25.45% | 28 |
-| **Accuracy** | | | **62.29%** | 236 |
-| **Macro avg** | 53.02% | 52.93% | **52.86%** | 236 |
-| **Weighted avg** | 62.97% | 62.29% | 62.48% | 236 |
+ed_spider_mite | 37.84% | 50.00% | **43.08%** | 28 |
 
-## 3. Phân tích nguyên nhân & Hướng phát triển
-- **Nhiễu nền & ánh sáng ngoài trời:** Đất nâu, bóng nắng và lá chồng chéo vẫn lọt vào vùng 70% trung tâm, làm lệch phân bố màu HSV.
-- **Mất cân bằng lớp (4.7:1):** 
-ed_spider_mite chỉ có 113 ảnh train nên ranh giới phân loại yếu.
-- **Giới hạn của Color Histogram:** Chỉ đếm tỷ lệ màu, mất thông tin hình dạng và vị trí đốm bệnh.
-- **Hướng phát triển:** Tách nền lá (Leaf Segmentation), bổ sung đặc trưng kết cấu (HOG/LBP) hoặc chuyển sang CNN (MobileNet) để học đặc trưng không gian.
+## 4. Phân tích lỗi & Hạn chế
+- Phần lớn nhầm lẫn tập trung giữa 
+ed_spider_mite và 
+ust (12/28 ảnh 
+ed_spider_mite bị dự đoán nhầm thành 
+ust, 16/89 ảnh 
+ust bị nhầm thành 
+ed_spider_mite).
+- Nguyên nhân khách quan: lớp 
+ed_spider_mite chỉ có 167 mẫu toàn tập (chỉ 28 mẫu ở Test), tổn thương dạng đốm vàng nâu trên ảnh chụp ngoài trời có nền đất/ánh sáng phức tạp rất gần với giai đoạn đầu của 
+ust, và feature extractor đóng băng chưa được tinh chỉnh riêng cho triệu chứng bệnh lá.
+
+## 5. Cấu trúc repository
+- 
+ocole_logreg.ipynb: Notebook chạy toàn bộ pipeline (từ chia tập, trích xuất đặc trưng, tune C, đến xuất biểu đồ và đánh giá Test).
+- 
+esults/: Toàn bộ biểu đồ (pipeline_logreg.png, al_tuning_C.png, confusion_matrix.png, misclassified.png, 
+aw_samples.png, class_distribution.png) và bảng kết quả (metrics.json, classification_report.csv, al_tuning.csv, split_manifest.csv, 	est_predictions.csv).
