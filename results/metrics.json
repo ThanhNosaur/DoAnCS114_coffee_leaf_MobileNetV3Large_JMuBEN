@@ -1,0 +1,101 @@
+{
+  "dataset": "RoCoLe (Outdoor Robusta Coffee Leaf, 1,560 photos, 390 plants)",
+  "split": {
+    "train": 1092,
+    "val": 232,
+    "test": 236,
+    "plant_overlap": 0
+  },
+  "feature_extractor": "Frozen MobileNetV3-Large (IMAGENET1K_V2, 960-dim)",
+  "svm": {
+    "best_C": 1.0,
+    "val_acc": 0.819,
+    "val_macro_f1": 0.7256,
+    "test_acc": 0.7585,
+    "test_macro_f1": 0.6789,
+    "test_weighted_f1": 0.7661,
+    "per_class": {
+      "healthy": {
+        "precision": 0.8889,
+        "recall": 0.8739,
+        "f1-score": 0.8814,
+        "support": 119.0
+      },
+      "red_spider_mite": {
+        "precision": 0.375,
+        "recall": 0.5357,
+        "f1-score": 0.4412,
+        "support": 28.0
+      },
+      "rust": {
+        "precision": 0.7595,
+        "recall": 0.6742,
+        "f1-score": 0.7143,
+        "support": 89.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        104,
+        7,
+        8
+      ],
+      [
+        2,
+        15,
+        11
+      ],
+      [
+        11,
+        18,
+        60
+      ]
+    ]
+  },
+  "rf": {
+    "best_max_depth": 12,
+    "n_estimators": 300,
+    "val_acc": 0.8276,
+    "val_macro_f1": 0.7042,
+    "test_acc": 0.75,
+    "test_macro_f1": 0.5956,
+    "test_weighted_f1": 0.7293,
+    "per_class": {
+      "healthy": {
+        "precision": 0.8468,
+        "recall": 0.8824,
+        "f1-score": 0.8642,
+        "support": 119.0
+      },
+      "red_spider_mite": {
+        "precision": 0.4,
+        "recall": 0.1429,
+        "f1-score": 0.2105,
+        "support": 28.0
+      },
+      "rust": {
+        "precision": 0.6667,
+        "recall": 0.764,
+        "f1-score": 0.712,
+        "support": 89.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        105,
+        2,
+        12
+      ],
+      [
+        2,
+        4,
+        22
+      ],
+      [
+        17,
+        4,
+        68
+      ]
+    ]
+  }
+}
