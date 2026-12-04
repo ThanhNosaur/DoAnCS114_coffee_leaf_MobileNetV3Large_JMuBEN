@@ -1,4 +1,4 @@
-# Phân loại bệnh lá cà phê ngoài trời (RoCoLe) — Frozen MobileNetV3-Large + SVM (RBF)
+# Phân loại bệnh lá cà phê ngoài trời
 
 **Đồ án môn học:** Machine Learning (CS114.R11 — UIT, ĐHQG-HCM)  
 **Sinh viên thực hiện:** Đặng Tuấn Thanh (24521617)  
