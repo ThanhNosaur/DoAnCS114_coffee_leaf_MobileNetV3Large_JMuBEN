@@ -7,3 +7,4 @@ kaggle.json
 *.pth
 results/deploy/*.ts
 *.zip
+data_rocole/

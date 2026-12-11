@@ -55,7 +55,23 @@ Sử dụng bộ ảnh thực địa **RoCoLe** (*Robusta Coffee Leaf*), gồm *
 - **Future Work:** Thu thập thêm ảnh cho lớp thiểu số `red_spider_mite`, fine-tuning toàn bộ backbone kết hợp Data Augmentation & Early Stopping khi dữ liệu lớn hơn, và tách nền lá / phát hiện vùng tổn thương trước khi phân loại.
 
 ## 6. Cấu trúc repository
-- `rocole_mnv3_svm.ipynb`: Notebook chạy toàn bộ quy trình chia tập, trích xuất đặc trưng, tinh chỉnh `C` và đánh giá Test.
+- `rocole_mnv3_svm.ipynb`: Notebook chạy toàn bộ quy trình chia tập, trích xuất đặc trưng, tinh chỉnh `C` và đánh giá Test (đã lưu sẵn output của lần chạy).
 - `results/`:
   - Biểu đồ: `pipeline_svm.png`, `raw_samples.png`, `class_distribution.png`, `val_tuning_C.png`, `confusion_matrix.png`, `misclassified.png`.
   - Kết quả số liệu: `metrics.json`, `classification_report.csv`, `val_tuning.csv`, `split_manifest.csv`, `test_predictions.csv`.
+
+## 7. Cách chạy lại (Reproduce)
+1. **Tải dữ liệu:** [RoCoLe trên Kaggle](https://www.kaggle.com/datasets/nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset) (bản gốc: Parraga-Alava et al., Mendeley Data, [doi:10.17632/c5yvn32dzg.2](https://doi.org/10.17632/c5yvn32dzg.2)).
+2. **Đặt dữ liệu** vào thư mục `data_rocole/` cạnh notebook, giữ nguyên 3 thư mục lớp:
+   ```
+   data_rocole/
+   ├── coffee___healthy/          (791 ảnh)
+   ├── coffee___red_spider_mite/  (167 ảnh)
+   └── coffee___rust/             (602 ảnh)
+   ```
+   Mã cây được lấy từ tên file (ví dụ `C12P14E1.jpg` → cây `C12P14`) để chia tập theo từng cây.
+3. **Cài thư viện:**
+   ```bash
+   pip install torch torchvision scikit-learn pandas numpy pillow jupyter
+   ```
+4. **Chạy** `rocole_mnv3_svm.ipynb` từ đầu đến cuối (chạy được cả trên CPU). Với `SEED = 42`, kết quả tái lập đúng: Test Accuracy **77,54%**, Macro-F1 **68,98%**, `C = 1.0`.
